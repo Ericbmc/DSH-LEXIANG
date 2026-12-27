@@ -1,0 +1,58 @@
+{
+  "name": "dsh-lexiang-mcp",
+  "version": "0.1.0",
+  "description": "Connect DeepSeek Harness to Tencent Lexiang Knowledge Base through the official Lexiang MCP server, with a visual settings page and secure credential storage.",
+  "keywords": [
+    "deepseek",
+    "dsh",
+    "dsh-plugin",
+    "tencent",
+    "lexiang",
+    "knowledge-base",
+    "mcp"
+  ],
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ericbmc/DSH-LEXIANG.git"
+  },
+  "homepage": "https://github.com/Ericbmc/DSH-LEXIANG",
+  "bugs": {
+    "url": "https://github.com/Ericbmc/DSH-LEXIANG/issues"
+  },
+  "type": "module",
+  "main": "./lib/index.js",
+  "icon": "assets/logo.svg",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "lib",
+    "assets",
+    "locale",
+    "README.md",
+    "PUBLISHING.md",
+    "LICENSE",
+    "screenshots.json",
+    "cordis.patch.yml"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node --check lib/index.js && node --check lib/shared.js && node --check lib/client.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  }
+}

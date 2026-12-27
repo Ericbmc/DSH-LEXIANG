@@ -1,0 +1,5 @@
+# dsh bundle patch: inserts this plugin into the profile's plugin tree.
+# The package manifest exposes the browser settings page as `dsh.client`.
+- insert:
+    - id: dsh-lexiang-mcp
+      name: dsh-lexiang-mcp

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Tencent Lexiang MCP">
+  <defs>
+    <linearGradient id="lx-bg" x1="14" y1="10" x2="116" y2="120" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2B6BFF"/>
+      <stop offset="0.56" stop-color="#1785F5"/>
+      <stop offset="1" stop-color="#08A8A0"/>
+    </linearGradient>
+    <linearGradient id="lx-glow" x1="24" y1="18" x2="104" y2="108" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="116" height="116" rx="30" fill="url(#lx-bg)"/>
+  <path d="M33 18c22-10 44-10 63 0-19 1-35 10-45 24-8 11-12 25-15 47-13-9-20-21-21-36-1-14 5-26 18-35Z" fill="url(#lx-glow)"/>
+  <path d="M22 40c12-5 24-3 35 6v50c-11-9-23-11-35-6V40Z" fill="#FFFFFF" fill-opacity="0.97"/>
+  <path d="M106 40c-12-5-24-3-35 6v50c11-9 23-11 35-6V40Z" fill="#FFFFFF" fill-opacity="0.9"/>
+  <path d="M59.5 45.5v51" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-opacity="0.5"/>
+  <path d="M31 53c5-1.2 10-0.9 16 1.2M31 63c5-1.2 10-0.9 16 1.2M31 73c5-1.2 10-0.9 16 1.2" fill="none" stroke="#1D77F2" stroke-width="3.6" stroke-linecap="round" stroke-opacity="0.55"/>
+  <path d="M97 53c-5-1.2-10-0.9-16 1.2M97 63c-5-1.2-10-0.9-16 1.2M97 73c-5-1.2-10-0.9-16 1.2" fill="none" stroke="#0D9E9F" stroke-width="3.6" stroke-linecap="round" stroke-opacity="0.55"/>
+  <circle cx="96" cy="32" r="7" fill="#FFE08A"/>
+  <circle cx="96" cy="32" r="3" fill="#FFFFFF"/>
+</svg>
