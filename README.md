@@ -4,6 +4,8 @@
 
 > 社区插件，非腾讯或 DeepSeek 官方产品。乐享 MCP 服务及其可用工具由腾讯乐享提供，本插件只负责把连接配置好并注册给 DSH。
 
+> **路由准入说明**：本插件目前注册了设置页使用的 DSH `webServer` HTTP 路由，但尚未声明 `engines.dsh >=0.2.3`，也未接入 DSH 的路由准入（`connection.requestRejection` / `admit`）。因此插件市场条目的描述末尾带有「注册了未接入 DSH 路由准入的 HTTP 路由」的说明；后续完成适配后会移除该说明。
+
 ## 功能
 
 - **可视化配置**：在 DSH 设置页填写企业标识、粘贴访问令牌、选择工具范围，一键保存并连接。
@@ -22,9 +24,9 @@
 
 需要已安装 DeepSeek Harness（DSH，桌面端或 Web 端）。本插件在 DSH `0.4.0-rc.1` 上开发并验证；不需要单独安装 Node.js 或乐享 MCP 包。
 
-**从插件市场安装（收录后）**
+**从插件市场安装**
 
-在 DSH 的插件市场搜索「腾讯乐享知识库」或 `dsh-lexiang-mcp`，点击安装，然后刷新页面（如需要可重启 DSH）。
+本插件已收录到 [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) 市场清单（[PR #27227](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/27227)）。在 DSH 的插件市场搜索「腾讯乐享知识库」或 `dsh-lexiang-mcp`，点击安装，然后刷新页面（如需要可重启 DSH）。
 
 **从本仓库安装**
 
@@ -82,6 +84,7 @@ dsh plugin --profile desktop add dsh-lexiang-mcp@0.1.0
 - 宿主插件通过 DSH 的 MCP 管理器注册名为 `lexiang` 的 Streamable HTTP 服务，地址由官方端点（或你填写的自定义端点）加上 `company_from`、`preset` 查询参数组成。
 - 令牌不会进入 URL，而是以 DSH 凭据模板 `Bearer ${credential:LEXIANG_TOKEN}` 交给 MCP 管理器；插件设置页的接口只返回「是否已配置」，不读取或回传令牌明文。
 - 插件自己的设置接口位于 `/plugins/dsh-lexiang-mcp/api`，使用 DSH 的登录鉴权，只供当前 DSH 页面调用。
+- 该设置接口通过 DSH `webServer` 注册；当前版本未声明 `engines.dsh >=0.2.3`，也未接入 DSH 的路由准入（`connection.requestRejection` / `admit`）。插件市场条目的中英文描述已注明这一点。
 - 除了连接你指定的乐享 MCP 服务，本插件不会向其他服务器发送企业知识或令牌内容。
 
 ## 开发
@@ -107,7 +110,7 @@ npm pack        # 生成可安装的 tarball
 
 ## 发布
 
-插件已按 DSH 插件包格式准备：包含 `dsh.bundle` 清单补丁、`dsh.client` 设置页、PNG 市场图标、界面截图、`screenshots.json` 和收录清单模板。发布到 npm、创建 GitHub 仓库以及向 [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) 提交收录 PR 的步骤见 [PUBLISHING.md](PUBLISHING.md)。
+插件已按 DSH 插件包格式准备：包含 `dsh.bundle` 清单补丁、`dsh.client` 设置页、PNG 市场图标、界面截图、`screenshots.json` 和收录清单模板，并已收录到 [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) 清单（[PR #27227](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/27227)）。后续发布到 npm、更新仓库说明或调整收录条目的步骤见 [PUBLISHING.md](PUBLISHING.md)。
 
 ## 许可证
 

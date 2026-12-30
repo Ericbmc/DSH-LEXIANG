@@ -1,7 +1,7 @@
 {
   "name": "dsh-lexiang-mcp",
   "version": "0.1.0",
-  "description": "Connect DeepSeek Harness to Tencent Lexiang Knowledge Base through the official Lexiang MCP server, with a visual settings page and secure credential storage.",
+  "description": "Connect DeepSeek Harness to Tencent Lexiang Knowledge Base through the official Lexiang MCP server, with a visual settings page and secure credential storage. Note: registers HTTP routes without DSH route admission.",
   "keywords": [
     "deepseek",
     "dsh",
